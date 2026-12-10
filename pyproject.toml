@@ -7,6 +7,92 @@ requires = [
 ]
 build-backend = "setuptools.build_meta"
 
+[project]
+name = "zope.app.authentication"
+version = "6.1.dev0"
+description = "Principals and groups management for the pluggable authentication utility"
+license = "ZPL-2.1"
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Topic :: Internet :: WWW/HTTP",
+    "Framework :: Zope :: 3",
+]
+dynamic = ["readme"]
+requires-python = ">=3.11"
+authors = [
+    {name = "Zope Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+maintainers = [
+    {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+]
+dependencies = [
+    "zope.authentication",
+    "zope.component",
+    "zope.container",
+    "zope.dublincore",
+    "zope.event",
+    "zope.exceptions",
+    "zope.formlib >= 4.0.2",
+    "zope.i18n",
+    "zope.i18nmessageid",
+    "zope.interface",
+    "zope.location",
+    "zope.password >= 3.5.1",
+    "zope.pluggableauth >= 2.2.0",
+    "zope.schema",
+    "zope.security",
+    "zope.traversing",
+    "zope.app.container >= 4.0.0",
+    "zope.app.component >= 4.0.0",
+]
+keywords = [
+    "zope3",
+    "authentication",
+    "pluggable",
+    "principal",
+    "group",
+]
+
+[project.optional-dependencies]
+test = [
+    "zope.app.security >= 4.0",
+    "zope.app.rotterdam >= 4.0",
+    "zope.app.basicskin >= 4.0",
+    "zope.app.form >= 5.0",
+    "zope.app.wsgi[testlayer] >= 5.3",
+    "zope.app.schema",
+    "zope.formlib",
+    "zope.login",
+    "zope.principalannotation",
+    "zope.publisher >= 4.3.1",
+    "zope.publisher",
+    "zope.securitypolicy",
+    "zope.session",
+    "zope.site",
+    "zope.testbrowser >= 5.2",
+    "zope.testing",
+    "zope.testrunner >= 6.4",
+]
+
+[project.urls]
+Source = "http://github.com/zopefoundation/zope.app.authentication"
+Issues = "https://github.com/zopefoundation/zope.app.authentication/issues"
+Changelog = "https://raw.githubusercontent.com/zopefoundation/zope.app.authentication/master/CHANGES.rst"
+
 [tool.coverage.run]
 branch = true
 source = ["zope.app.authentication"]
@@ -29,3 +115,11 @@ exclude_lines = [
 
 [tool.coverage.html]
 directory = "parts/htmlcov"
+
+[tool.setuptools.dynamic]
+readme = {file = ["README.rst", "src/zope/app/authentication/README.rst", "src/zope/app/authentication/principalfolder.rst", "src/zope/app/authentication/vocabulary.rst", "CHANGES.rst"]}
+
+[tool.zest-releaser]
+create-wheel = false
+extra-message = ""
+upload-pypi = false
