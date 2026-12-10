@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zope.app.authentication"
-version = "6.1.dev0"
+version = "6.1"
 description = "Principals and groups management for the pluggable authentication utility"
 license = "ZPL-2.1"
 classifiers = [
